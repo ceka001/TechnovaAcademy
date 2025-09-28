@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technova Academy</title>
+    <style>
+        /* Ümumi stil */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0f0f0f;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #111, #222);
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            color: gold;
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 5px #000;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px gold, 0 0 10px gold; }
+            to { text-shadow: 0 0 20px gold, 0 0 40px gold; }
+        }
+
+        /* Naviqasiya */
+        nav {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: gold;
+        }
+
+        /* Seksiya */
+        section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        section h2 {
+            color: gold;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: gold;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: gold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media(max-width: 600px){
+            nav a {
+                margin: 0 10px;
+                font-size: 1em;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            section h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Technova Academy</h1>
+    </header>
+
+    <nav>
+        <a href="#modul1">Modul I</a>
+        <a href="#modul2">Modul II</a>
+        <a href="#telefon">Telefon & Kompüter</a>
+    </nav>
+
+    <section id="modul1" class="fade-in">
+        <h2>Modul I</h2>
+        <ul>
+            <li>Kompyuterlə tanışlıq</li>
+            <li>Windows əməliyyat sistemi</li>
+            <li>Klaviatura qısa yolları</li>
+            <li>Fayl və qovluq idarəsi</li>
+        </ul>
+    </section>
+
+    <section id="modul2" class="fade-in">
+        <h2>Modul II</h2>
+        <ul>
+            <li>İnternet, Google Chrome</li>
+            <li>Elektron poçt yaratmaq və idarə etmək</li>
+            <li>Video sayt (YouTube)</li>
+            <li>MS Office: Word, Excel, PowerPoint, Access</li>
+        </ul>
+    </section>
+
+    <section id="telefon" class="fade-in">
+        <h2>Telefon və Kompüter</h2>
+        <ul>
+            <li>Telefon formatı</li>
+            <li>Telefon virusları və kompyuterə proqram yükləmək</li>
+            <li>Format atmaq</li>
+            <li>Microsoft Office proqramlarının yüklənməsi</li>
+        </ul>
+    </section>
+
+    <footer>
+        &copy; 2025 Technova Academy | Bütün hüquqlar qorunur
+    </footer>
+
+    <script>
+        // Scroll animasiyaları
+        const faders = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll){
+            entries.forEach(entry => {
+                if(!entry.isIntersecting){
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+
+</body>
+</html>
